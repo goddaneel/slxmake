@@ -9,7 +9,7 @@ function init(_lt_option)
     -- env
     _lt_init.env = {
         source_dir = path.absolute(os.projectdir()),
-        work_dir = path.absolute(os.getenv("XMAKE_CONFIGDIR") or os.workingdir()),
+        work_dir = path.absolute(os.getenv('XMAKE_CONFIGDIR') or os.workingdir()),
     };
 
     -- option
@@ -17,6 +17,11 @@ function init(_lt_option)
 
 
     --- option
+    -- default
+    if _lt_option.default == nil or _lt_option.default then
+        _lt_init.default_json, _lt_init.default = _default(_lt_init);
+    end
+
     -- work
     if _lt_option.work == nil or _lt_option.work then
         _lt_init.env.work = _work(_lt_init);
@@ -25,11 +30,6 @@ function init(_lt_option)
     -- work_tree
     if _lt_option.work_tree then
         _work_tree(_lt_init);
-    end
-
-    -- default
-    if _lt_option.default == nil or _lt_option.default then
-        _lt_init.default_json, _lt_init.default = _default(_lt_init);
     end
 
 
@@ -48,10 +48,7 @@ function _work(_lt_init)
 
 
     --- list
-    local _la_work = {
-        "build", "install",
-        "middle", "remote", "prefix", "export",
-    };
+    local _la_work = _lt_init.default.worklist;
 
 
     --- path
@@ -69,12 +66,12 @@ end
 ---- work_tree
 function _work_tree(_lt_init)
     --- import
-    import("slxmake");
+    import('slxmake');
 
 
     --- file
     for _ls_k1,_ls_v1 in pairs(_lt_init.env.work) do
-        slxmake.tree.tree({{{dest = _ls_v1, mod = {"0755"}}}});
+        slxmake.tree.tree({{{dest = _ls_v1, mod = {'0755'}}}});
     end
 end
 
@@ -83,14 +80,14 @@ end
 ---- default
 function _default(_lt_init)
     --- import
-    import("core.base.json");
+    import('core.base.json');
 
 
     --- variable
-    local _lt_default_json = path.join(_lt_init.env.source_dir, "Default.json");
-    local _lt_default = json.loadfile(_lt_default_json);
+    local _ls_default_json = path.join(_lt_init.env.source_dir, 'Default.json');
+    local _lt_default = json.loadfile(_ls_default_json);
 
 
     --- return
-    return _lt_default_json, _lt_default;
+    return _ls_default_json, _lt_default;
 end

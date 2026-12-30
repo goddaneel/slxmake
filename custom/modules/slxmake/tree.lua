@@ -1,10 +1,11 @@
 ------ function
 ----- public
+---- tree
 function tree(_lt_list_tree)
     --- tree
     -- file
     for _,_lt_v1 in ipairs(_lt_list_tree) do
-        local _ls_path = "";
+        local _ls_path = '';
 
         for _,_lt_v2 in ipairs(_lt_v1) do
             _ls_path = _file(_ls_path, _lt_v2.src, _lt_v2.dest, _lt_v2.mod);
@@ -16,14 +17,15 @@ end
 
 
 ----- private
+---- file
 function _file(_ls_path, _ls_src, _ls_dest, _lt_mod)
     --- import
-    import("slxmake");
+    import('slxmake');
 
 
     --- variable
     -- tool
-    local _lt_tool = slxmake.check.tool({chmod = "chmod"});
+    local _lt_tool = slxmake.check.tool({chmod = 'chmod'});
 
 
     --- file

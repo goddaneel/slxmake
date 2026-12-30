@@ -1,0 +1,23 @@
+{
+    "title": "SayshellXmake",
+    "name": "slxmake",
+    "id": "io.goddaneel.slxmake",
+    "author": "goddaneel",
+
+
+    "version": "0.1.0~beta2",
+
+
+    "worklist": [
+        "prefix", "export"
+    ],
+
+
+    "package": {
+        "debian": {
+            "arch": "amd64",
+            "depends": "xmake (>=3.1.2)",
+            "hash_type" : "sha256"
+        }
+    }
+}

@@ -1,19 +1,18 @@
 ------ function
 ----- public
+---- extract
 function extract(_lt_extract)
     --- import
-    import("slxmake");
+    import('slxmake');
+
 
     --- variable
     -- key
-    slxmake.check.key(_lt_extract, {"input", "output", "type"});
-
-    -- tool
-    _lt_tool = slxmake.check.tool({tar = "tar"});
+    slxmake.check.key(_lt_extract, {'input', 'output', 'type'});
 
 
     --- extract
-    if _lt_extract.type == "tar.gz" then
+    if _lt_extract.type == 'tar.gz' then
         _extract_targz(_lt_extract);
     end
 
@@ -26,28 +25,30 @@ end
 
 
 ----- private
+---- targz
 function _extract_targz(_lt_extract)
     --- import
-    import("slxmake");
+    import('slxmake');
+
 
     --- variable
     -- key
     if _lt_extract.tar_args == nil and _lt_extract.tar_strip ~= nil then
         _lt_extract.tar_args = {
-            "-x", "--strip-components=" .. _lt_extract.tar_strip,
-            "-f", _lt_extract.input,
-            "-C", _lt_extract.output,
+            '-x', '--strip-components=' .. _lt_extract.tar_strip,
+            '-f', _lt_extract.input,
+            '-C', _lt_extract.output,
         };
     elseif _lt_extract.tar_args == nil then
         _lt_extract.tar_args = {
-            "-x",
-            "-f", _lt_extract.input,
-            "-C", _lt_extract.output,
+            '-x',
+            '-f', _lt_extract.input,
+            '-C', _lt_extract.output,
         };
     end
 
     -- tool
-    _lt_tool = slxmake.check.tool({tar = "tar"});
+    _lt_tool = slxmake.check.tool({tar = 'tar'});
 
 
     --- extract
@@ -57,7 +58,7 @@ function _extract_targz(_lt_extract)
     end
 
     -- tree
-    slxmake.tree.tree({{{dest = _lt_extract.output, mod = {"0755"}}}});
+    slxmake.tree.tree({{{dest = _lt_extract.output, mod = {'0755'}}}});
 
     -- exec
     os.execv(_lt_tool.tar.program, _lt_extract.tar_args);
