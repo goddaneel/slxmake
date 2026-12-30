@@ -89,6 +89,33 @@ task('task_plan_debian')
                         mod = {'0755'},
                     },
                 },
+
+                {
+                    {dest = _lt_local.prefix},
+                    {dest = 'usr'}, {dest = 'share'},
+                    {dest = 'slxmake'}, {dest = 'main'},
+                    {dest = 'project', mod = {'0755'}},
+                    {
+                        src = path.join(
+                            _lt_init.env.source_dir,
+                            'Default.json'
+                        ),
+                        mod = {'0644'},
+                    },
+                },
+
+                {
+                    {dest = _lt_local.prefix},
+                    {dest = 'usr'}, {dest = 'share'},
+                    {dest = 'slxmake'}, {dest = 'main'}, {dest = 'project'},
+                    {
+                        src = path.join(
+                            _lt_init.env.source_dir,
+                            'LICENSE'
+                        ),
+                        mod = {'0644'},
+                    },
+                },
             }
         );
 

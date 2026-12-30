@@ -4,8 +4,12 @@
     "id": "io.goddaneel.slxmake",
     "author": "goddaneel",
 
+    "homepage": [
+        "https://codeberg.org/goddaneel/slxmake.git",
+        "https://github.com/goddaneel/slxmake.git"
+    ],
 
-    "version": "0.1.0",
+    "version": "0.1.1",
 
 
     "worklist": [
